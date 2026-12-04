@@ -6,6 +6,9 @@ body.in-concept .neural-cursor, body.in-concept .wipe { display: none !important
 .concept-canvas { position: absolute !important; inset: 0; }
 .concept-poster { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .concept main, .concept header, .concept nav { position: relative; z-index: 2; }
+/* the sections are full-screen, so let clicks and drags fall through to the 3D scene except on real content */
+.concept main { pointer-events: none; }
+.concept main :is(a, button, article, h1, h2, p) { pointer-events: auto; }
 .concept a { color: inherit; }
 .concept h1, .concept h2, .concept h3 { font-family: inherit; font-variation-settings: normal; }
 .concept :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -273,3 +276,53 @@ body[data-concept="machine"] { background: #0b0d12; }
   .x-hero { padding-bottom: 160px; }
   .x-plate { width: 100%; padding: 18px; }
 }
+
+/* ===== V7 · Beyond Matter ===== */
+.concept--matter { --t-ink: #15171a; --t-dim: #6a6e75; --t-line: #15171a26; color: var(--t-ink); font-family: 'Geist', system-ui, sans-serif; font-weight: 400; }
+body[data-concept="matter"] { background: #e9eaec; }
+.t-top { position: fixed !important; top: 0; left: 0; right: 0; z-index: 5 !important; display: flex; justify-content: space-between; align-items: center; padding: 22px 32px; }
+.t-mark { font-weight: 500; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.t-ess.cess { font-size: .85rem; gap: 22px; }
+.t-morph { position: fixed !important; z-index: 4 !important; right: 32px; top: 50%; transform: translateY(-50%); }
+.t-morph ol { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--t-line); }
+.t-morph button { font-family: 'Geist', system-ui, sans-serif !important; display: grid; text-align: left; background: none; border: 0; padding: 6px 0; min-height: 36px; position: relative; }
+.t-morph button::before { content: ''; position: absolute; left: -18px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #e9eaec; border: 1px solid var(--t-dim); transition: background .25s, transform .25s; }
+.t-morph button[aria-current]::before { background: var(--t-ink); border-color: var(--t-ink); transform: scale(1.3); }
+.t-form { font-family: 'Geist Mono', monospace; font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: var(--t-dim); }
+.t-name { font-size: .86rem; color: var(--t-dim); transition: color .2s; }
+.t-morph button[aria-current] .t-name, .t-morph button:hover .t-name { color: var(--t-ink); }
+.t-sec { min-height: 100vh; display: flex; align-items: center; padding: 0 32px 0 8vw; box-sizing: border-box; }
+.t-hero { flex-direction: column; align-items: flex-start; justify-content: center; }
+.t-over { font-family: 'Geist Mono', monospace; font-size: .74rem; letter-spacing: .06em; color: var(--t-dim); margin: 0 0 18px; }
+.t-hero h1 { font-weight: 300; font-size: clamp(3.4rem, 9vw, 9rem); line-height: .9; letter-spacing: -.055em; margin: 0; }
+.t-lede { max-width: 25rem; line-height: 1.55; margin: 26px 0 0; color: #33363b; }
+.t-text { width: min(380px, 100%); }
+.t-step { margin: 0 0 14px; font-family: 'Geist Mono', monospace; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--t-dim); }
+.t-step span { color: var(--t-ink); }
+.t-text h2 { font-weight: 300; font-size: clamp(2.4rem, 4.6vw, 4rem); letter-spacing: -.045em; line-height: .95; margin: 0 0 18px; }
+.t-why { font-size: 1.12rem; line-height: 1.5; letter-spacing: -.01em; margin: 0 0 12px; text-wrap: pretty; }
+.t-blurb { color: var(--t-dim); line-height: 1.5; margin: 0 0 18px; }
+.t-open { background: var(--t-ink); color: #f2f3f4 !important; border: 0; border-radius: 999px; padding: 12px 20px; min-height: 44px; font-size: .88rem; font-weight: 500; transition: transform .15s ease, opacity .2s; }
+.t-open:hover { opacity: .88; }
+.t-open:active { transform: scale(.97); }
+.t-sheet .csheet-panel { background: #f4f5f6f2; backdrop-filter: blur(16px); color: var(--t-ink); padding: 30px 32px 44px; font-family: 'Geist', sans-serif; box-shadow: -30px 0 60px -40px #15171a55; }
+.t-sheet h2 { font-weight: 300; font-size: 2.6rem; letter-spacing: -.045em; margin: 6px 0 8px; }
+.t-sheet .csheet-kicker, .t-sheet .csheet-close { font-family: 'Geist Mono', monospace; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--t-dim); margin: 0; }
+.t-sheet .csheet-name { font-weight: 500; }
+.t-sheet .csheet-links a { font-size: .86rem; }
+@media (max-width: 1000px) { .t-morph { display: none; } }
+@media (max-width: 760px) {
+  .t-top { padding: 14px 16px; }
+  .t-ess.cess { gap: 12px; font-size: .78rem; }
+  .t-morph { display: block; top: auto; bottom: 0; left: 0; right: 0; transform: none; overflow-x: auto; background: linear-gradient(#e9eaec00, #e9eaec 40%); padding: 18px 16px 10px; }
+  .t-morph ol { display: flex; gap: 18px; border: 0; padding: 0; }
+  .t-morph button::before { display: none; }
+  .t-morph button { white-space: nowrap; }
+  .t-morph button[aria-current] .t-name { text-decoration: underline; text-underline-offset: 4px; }
+  .t-sec { align-items: flex-start; padding: 96px 16px 0; }
+  .t-hero { justify-content: flex-start; }
+  .t-text h2 { margin-bottom: 10px; }
+  .t-why { font-size: 1rem; }
+  .t-blurb { display: none; }
+}
+.concept--matter .t-morph button, .concept--matter .t-morph button span:not(.t-form) { font-family: 'Geist', system-ui, sans-serif !important; }
