@@ -180,3 +180,51 @@ body[data-concept="archipelago"] { background: #cfdbe2; }
   .a-card { width: 100%; padding: 20px; }
   .a-card h2 { font-size: 1.8rem; }
 }
+
+/* ===== V5 · The Living Brochure ===== */
+.concept--brochure { --b-paper: #f3ead8; --b-ink: #f3ead8; --b-red: #e0674e; --b-dim: #c9bba2; color: var(--b-ink); font-family: 'Work Sans', system-ui, sans-serif; }
+body[data-concept="brochure"] { background: #1b1410; }
+.b-top { position: fixed !important; top: 0; left: 0; right: 0; z-index: 5 !important; display: flex; justify-content: space-between; align-items: center; padding: 20px 32px; }
+.b-mark { font-family: 'Libre Caslon Text', Georgia, serif; font-size: 1.2rem; text-decoration: none; white-space: nowrap; }
+.b-ess.cess { font-size: .85rem; }
+.b-toc { position: fixed !important; z-index: 4 !important; left: 32px; top: 50%; transform: translateY(-50%); width: 220px; }
+.b-toc-h { font-family: 'Libre Caslon Text', serif; font-style: italic; font-size: 1rem; margin: 0 0 10px; color: var(--b-dim); }
+.b-toc ol { list-style: none; margin: 0; padding: 0; }
+.b-toc button { display: flex; align-items: baseline; gap: 8px; width: 100%; background: none; border: 0; padding: 6px 0; text-align: left; font-size: .85rem; color: var(--b-dim); min-height: 32px; }
+.b-toc-l { flex: 1; border-bottom: 1px dotted currentColor; opacity: .5; }
+.b-toc-n { font-family: 'Libre Caslon Text', serif; font-variant-numeric: oldstyle-nums; }
+.b-toc button[aria-current] { color: var(--b-paper); }
+.b-toc button[aria-current] .b-toc-t { border-bottom: 1px solid var(--b-red); }
+.b-sec { min-height: 100vh; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 32px 8vh; box-sizing: border-box; }
+.b-hero { flex-direction: column; align-items: flex-start; justify-content: center; padding-left: 300px; }
+.b-over { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--b-dim); margin: 0 0 16px; }
+.b-hero h1 { font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 400; font-size: clamp(2.8rem, 6.4vw, 6rem); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.b-hero h1 em { color: var(--b-red); }
+.b-lede { max-width: 26rem; line-height: 1.6; margin: 22px 0 0; color: #e6dbc6; }
+.b-hero > * { max-width: 34rem; }
+.b-note { width: min(320px, 100%); padding: 22px 24px; background: rgba(27,20,16,.78); backdrop-filter: blur(10px); border-top: 2px solid var(--b-red); }
+.b-chap { margin: 0; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--b-red); }
+.b-note h2 { font-family: 'Libre Caslon Text', serif; font-weight: 400; font-size: 2rem; margin: 8px 0 8px; line-height: 1.05; }
+.b-pop { font-family: 'Libre Caslon Text', serif; font-style: italic; color: var(--b-dim); }
+.b-note p { line-height: 1.55; font-size: .92rem; }
+.b-open { margin-top: 6px; background: var(--b-paper); color: #1f2a44 !important; border: 0; padding: 11px 16px; min-height: 44px; font-weight: 500; font-size: .88rem; transition: transform .15s ease; }
+.b-open:active { transform: scale(.97); }
+.b-sheet .csheet-panel { background: var(--b-paper); color: #1f2a44; padding: 32px 32px 44px; font-family: 'Work Sans', sans-serif; background-image: repeating-linear-gradient(transparent 0 31px, rgba(31,42,68,.06) 31px 32px); }
+.b-sheet h2 { font-family: 'Libre Caslon Text', serif; font-weight: 400; font-size: 2.4rem; margin: 6px 0 8px; }
+.b-sheet .csheet-kicker, .b-sheet .csheet-close { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: #c8452c; margin: 0; }
+.b-sheet .csheet-name { font-family: 'Libre Caslon Text', serif; font-size: 1.2rem; }
+.b-sheet .csheet-links a { font-size: .88rem; color: #1f2a44; }
+@media (max-width: 1000px) {
+  .b-toc { top: 62px; left: 0; right: 0; width: auto; transform: none; overflow-x: auto; padding: 0 16px; background: linear-gradient(#1b1410, #1b141000); }
+  .b-toc-h, .b-toc-l, .b-toc-n { display: none; }
+  .b-toc ol { display: flex; gap: 16px; }
+  .b-toc button { white-space: nowrap; width: auto; }
+  .b-hero { padding-left: 32px; }
+}
+@media (max-width: 760px) {
+  .b-top { padding: 14px 16px; }
+  .b-ess.cess { gap: 12px; font-size: .78rem; }
+  .b-sec { justify-content: center; padding: 0 16px 5vh; }
+  .b-hero { align-items: flex-start; padding: 100px 16px 0; }
+  .b-note { width: 100%; padding: 18px; }
+}
