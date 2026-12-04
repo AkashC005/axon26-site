@@ -6,6 +6,17 @@ import { Conference, Meraki, Oratory, Quiz, Scientific, Sherlocked, Workshops } 
 import { EventDetail, Itinerary, Schedule } from './pages/Plan'
 import { About, Brochure, Concourse, Contacts, Faculty, Hospitality, Notes, PSG, Points, Register } from './pages/Info'
 import NotFound from './pages/NotFound'
+import { lazy, Suspense } from 'react'
+
+// Concept prototypes (concepts branch only). Not linked from the public site.
+const V2 = lazy(() => import('./concepts/neural'))
+const V3 = lazy(() => import('./concepts/museum'))
+const V4 = lazy(() => import('./concepts/archipelago'))
+const V5 = lazy(() => import('./concepts/brochure'))
+const V6 = lazy(() => import('./concepts/machine'))
+const V7 = lazy(() => import('./concepts/matter'))
+const Versions = lazy(() => import('./concepts/Versions'))
+const C = (el: React.ReactNode) => <Suspense fallback={<div className="concept-loading" role="status">Loading…</div>}>{el}</Suspense>
 
 export default function App() {
   return (
@@ -14,6 +25,13 @@ export default function App() {
         <Routes>
           <Route path="/" element={<WorldPage />} />
           <Route path="/classic" element={<Home />} />
+          <Route path="/v2" element={C(<V2 />)} />
+          <Route path="/v3" element={C(<V3 />)} />
+          <Route path="/v4" element={C(<V4 />)} />
+          <Route path="/v5" element={C(<V5 />)} />
+          <Route path="/v6" element={C(<V6 />)} />
+          <Route path="/v7" element={C(<V7 />)} />
+          <Route path="/versions" element={C(<Versions />)} />
           <Route path="/concourse" element={<Concourse />} />
           <Route path="/about" element={<About />} />
           <Route path="/psgimsr" element={<PSG />} />
