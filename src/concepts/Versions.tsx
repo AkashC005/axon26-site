@@ -5,6 +5,9 @@ import './concepts.css'
 // Development-only comparison page. It exists on the concepts branch, is not linked from any
 // page, and is not part of the public site (main stays Version 1).
 const V = [
+  { v: 'X·A', to: '/xa', name: 'Cortex (prototype)', shot: 'xa', idea: 'Experimental hero: the camera descends over a cortex-like landscape, past bronze letters, into a forest of neurons.', look: 'Dusk tissue, bronze, Bodoni Moda' },
+  { v: 'X·B', to: '/xb', name: 'Paper City (prototype)', shot: 'xb', idea: 'Experimental hero: the institute on the brochure cover rises off the page; day turns to night and the camera enters a lit window.', look: 'Desk, paper, miniature, tilt-shift' },
+  { v: 'X·C', to: '/xc', name: 'Foundry (prototype)', shot: 'xc', idea: 'Experimental hero: liquid chrome melts into bronze fragments that cast the AXON emblem, then burst into the programme.', look: 'Chrome, bronze, giant Bodoni type' },
   { v: 'A', to: '/ca', name: 'Bronze & Anatomy', shot: 'ca', idea: 'Cinematic, scroll-only site: a bronze brain and the medallion under raking light, with every section in plain HTML.', look: 'Midnight, bronze, champagne, Bodoni Moda' },
   { v: 'B', to: '/cb', name: 'The White Exhibition', shot: 'cb', idea: 'A daylit gallery of porcelain anatomy; each section is hung like a room with a wall label.', look: 'Ivory plaster, moving sunlight, Instrument Serif' },
   { v: 'C', to: '/cc', name: 'The Living Brochure', shot: 'cc', idea: 'The brochure’s own art as a lit paper diorama; each section wears its chapter colour.', look: 'Brochure colours, paper prints, Gloock' },

@@ -153,7 +153,7 @@ export default function Shell({ children }: { children: ReactNode }) {
   const reduced = useAxon((s) => s.reducedMotion)
   useEffect(() => { document.documentElement.dataset.motion = reduced ? 'reduce' : 'full' }, [reduced])
   const loc = useLocation()
-  if (loc.pathname === '/' || /^\/(v(\d|ersions)|c[abc]$|studio)/.test(loc.pathname)) return <>{children}</>
+  if (loc.pathname === '/' || /^\/(v(\d|ersions)|c[abc]$|x[abcs]|studio)/.test(loc.pathname)) return <>{children}</>
   return (
     <>
       <a href="#main" className="skip">Skip to content</a>

@@ -21,6 +21,11 @@ const CA = lazy(() => import('./cinematic/ConceptA'))
 const CB = lazy(() => import('./cinematic/ConceptB'))
 const CC = lazy(() => import('./cinematic/ConceptC'))
 const Studio = lazy(() => import('./cinematic/Studio'))
+// Experimental hero prototypes (cinematic branch). Dev previews only; /xs renders their stills.
+const XPA = lazy(() => import('./xp/ProtoA'))
+const XPB = lazy(() => import('./xp/ProtoB'))
+const XPC = lazy(() => import('./xp/ProtoC'))
+const XStudio = lazy(() => import('./xp/XStudio'))
 const C = (el: React.ReactNode) => <Suspense fallback={<div className="concept-loading" role="status">Loading…</div>}>{el}</Suspense>
 
 export default function App() {
@@ -41,6 +46,10 @@ export default function App() {
           <Route path="/cb" element={C(<CB />)} />
           <Route path="/cc" element={C(<CC />)} />
           <Route path="/studio/:key" element={C(<Studio />)} />
+          <Route path="/xa" element={C(<XPA />)} />
+          <Route path="/xb" element={C(<XPB />)} />
+          <Route path="/xc" element={C(<XPC />)} />
+          <Route path="/xs/:id/:p/:size" element={C(<XStudio />)} />
           <Route path="/concourse" element={<Concourse />} />
           <Route path="/about" element={<About />} />
           <Route path="/psgimsr" element={<PSG />} />
