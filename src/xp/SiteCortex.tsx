@@ -9,6 +9,7 @@ import {
   ABOUT, CommitteeWall, ContactList, Entry, EVENT_INDEX, FacultyGrid, HERO, HospitalityInfo, merakiRules, RegistrationInfo, Schedule, WorkshopLedger,
 } from '../cinematic/content'
 import { Stage } from './kit'
+import InviteLoader from './InviteLoader'
 import { PROTOS, stillSrc } from './protos'
 import '../cinematic/cinematic.css'
 import './xp.css'
@@ -64,6 +65,7 @@ export default function SiteCortex() {
   const d = PROTOS.a
   return (
     <div className="cine co xa">
+      <InviteLoader />
       <TopNav />
 
       <div id="top">
