@@ -1,0 +1,43 @@
+/* AXON ’26 · Cortex — motion layer. The shared 3D canvas, pinned sequences and the backdrop. */
+.cine.co { background: transparent; }
+.co-bg { position: fixed; inset: 0; z-index: -1; background: var(--bgc, #061416); }
+.co .co-main section, .co .co-main .co-white { background: transparent; }
+.co-world { z-index: 40; }
+
+.co-seq { position: relative; }
+.co-seq-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.co-seq-stage { position: absolute; inset: 0; }
+.co-seq-beats { position: absolute; inset: 0; z-index: 45; pointer-events: none; }
+.co-seq-beats > * { position: absolute; will-change: opacity, transform; }
+.co-seq-beats a, .co-seq-beats button, .co-seq-beats summary { pointer-events: auto; }
+.co-stills, .co-stills picture, .co-stills img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.co-stills img { object-fit: cover; }
+.co-stills picture { opacity: 0; transition: opacity .6s var(--ease); }
+.co-pane { position: relative; }
+
+/* beats placement */
+.co-beat { left: var(--gutter); right: var(--gutter); max-width: 34rem; }
+.co-beat--l { top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.co-beat--b { bottom: clamp(36px, 9vh, 96px); }
+.co-beat--t { top: clamp(90px, 14vh, 150px); }
+.co-beat--r { left: auto; text-align: right; }
+.co-beat .co-head { margin: 0; }
+.co-beat .co-num { right: auto; left: -.06em; top: -.42em; opacity: .7; }
+.co-beat-k { font: 400 12px/1.4 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+.co-beat-h { font: 400 clamp(38px, 5vw, 76px)/.98 var(--display); letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+.co-beat-h em { font-style: italic; color: var(--em); }
+.co-beat-p { font: 400 clamp(17px, 1.3vw, 19px)/1.5 var(--body); color: var(--muted); margin-top: 14px; max-width: 30rem; }
+.co-beat-list { margin-top: 16px; display: grid; gap: 6px; font: 400 13px/1.45 var(--mono); letter-spacing: .04em; color: var(--muted); }
+.co-beat-list b { color: var(--ink); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .co-beat--l { top: auto; bottom: clamp(28px, 7vh, 64px); display: block; }
+  .co-beat-h { font-size: clamp(34px, 9.5vw, 46px); }
+}
+/* pinned scenes need their sections to clip without becoming scroll containers */
+.co .co-sec { overflow: visible; overflow-x: clip; }
+.co-sec--about, .co-sec--seq { padding-top: 0; }
+.co-view { position: absolute; inset: 0; }
+.co-sher.co-sec--seq { display: block; min-height: 0; }
+.co-sher.co-sec--seq::before { display: none; }
+.co-sher.co-sec--seq .co-sher-in { padding-top: 40px; }
