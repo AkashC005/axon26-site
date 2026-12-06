@@ -19,17 +19,17 @@ const nz = makeNoise(5)
 function useBrain() {
   return useMemo(() => {
     const half = (side: number) => {
-      const g = new THREE.IcosahedronGeometry(1, 6); g.deleteAttribute('uv'); g.deleteAttribute('normal')
+      const g = new THREE.IcosahedronGeometry(1, 40); g.deleteAttribute('uv'); g.deleteAttribute('normal')
       const m = mergeVertices(g), p = m.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3()
       for (let i = 0; i < p.count; i++) {
         v.fromBufferAttribute(p, i)
         const w = 1.2 * nz(v.x * 2.0 + side * 9, v.y * 2.0, v.z * 2.0)
-        const ridge = 1 - Math.abs(nz(v.x * 4.6 + w, v.y * 4.6, v.z * 4.6 + side * 4)) // gyri: rounded ridges, sulci: creases
-        const r = 1 + 0.11 * Math.pow(ridge, 2.2) - 0.06
+        const n = Math.abs(nz(v.x * 3.8 + w, v.y * 3.8, v.z * 3.8 + side * 4)), ridge = n < 0.32 ? Math.sin((n / 0.32) * Math.PI / 2) : 1 // gyri: rounded plateaus, sulci: narrow creases
+        const r = 1 + 0.09 * ridge - 0.05
         v.multiplyScalar(r)
         v.set(v.x * 0.52, v.y * 0.66, v.z * 0.98)
         if (v.x * side < 0.0) v.x *= 0.2 // flat medial wall
-        v.x += side * 0.53
+        v.x += side * 0.115
         if (v.y < -0.2) v.y = -0.2 - (v.y + 0.2) * 0.6 // flatter base
         v.z += v.y < -0.1 ? 0 : -0.06 * v.y // frontal lobe sits a little lower
         p.setXYZ(i, v.x, v.y, v.z)
@@ -66,7 +66,7 @@ const pulseMat = (color: string) => new THREE.ShaderMaterial({
 function useHeart() {
   return useMemo(() => {
     const blob = (sx: number, sy: number, sz: number, taper: number, seed: number) => {
-      const g = new THREE.IcosahedronGeometry(1, 5); g.deleteAttribute('uv'); g.deleteAttribute('normal')
+      const g = new THREE.IcosahedronGeometry(1, 20); g.deleteAttribute('uv'); g.deleteAttribute('normal')
       const m = mergeVertices(g), p = m.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3()
       for (let i = 0; i < p.count; i++) {
         v.fromBufferAttribute(p, i)

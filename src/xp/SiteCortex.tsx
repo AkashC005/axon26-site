@@ -88,7 +88,7 @@ function ScheduleStage() {
   }), [])
   return (
     <div className="co-sched" ref={box}>
-      <div className="co-sched-cal"><Tracked scene={(p) => <Calendar prog={p} />} prog={day} stills={[still('calendar', 0, false)]} /></div>
+      <div className="co-sched-cal"><Tracked scene={(p) => <Calendar prog={p} />} prog={day} stills={[still('calendar', 0.5, false)]} /></div>
       <Schedule />
     </div>
   )
@@ -374,7 +374,7 @@ export default function SiteCortex() {
           </section>
         </div>
         <section className="co-sec co-coda" data-tone="deep" aria-labelledby="co-coda-h">
-          <Pane className="co-coda-art" scene={(p) => <Coda prog={p} />} stills={[still('coda', 0.9, false)]} />
+          <Pane className="co-coda-art" scene={(p) => <Coda prog={p} />} stills={[]} />
           <div className="wrap co-coda-in">
             <p className="co-label">AXON ’26 · 21 to 23 May 2026</p>
             <h2 id="co-coda-h" className="co-h2s">Redefining Care. <em>Medicine in the Age of Innovation.</em></h2>

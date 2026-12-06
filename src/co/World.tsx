@@ -40,7 +40,6 @@ export function World() {
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: THREE.AgXToneMapping }}
       shadows
       style={{ position: 'fixed', inset: 0, pointerEvents: 'none' }}
-      onCreated={({ gl, scene }) => { (window as unknown as { __w: unknown }).__w = { gl, scene } }}
       aria-hidden="true"
     >
       <Clearer />

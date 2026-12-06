@@ -70,3 +70,7 @@
 .co-coda-in .co-h2s { max-width: 13ch; }
 .co-pane .co-view { position: absolute; inset: 0; }
 @media (max-width: 860px) { .co-coda-in { align-self: end; padding-bottom: 12vh; } }
+
+/* hero exit: the last stretch of the hero dissolves into About's colour, where the emblem assembles */
+.co #top { position: relative; }
+.co #top::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 26vh; z-index: 3; pointer-events: none; background: linear-gradient(to bottom, rgba(6, 20, 22, 0), #061416); }

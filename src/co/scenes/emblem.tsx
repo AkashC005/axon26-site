@@ -116,10 +116,10 @@ export function Emblem({ prog }: { prog: Prog }) {
     mat.uniforms.uLay.value = ss(0.8, 1.0, v)
     if (g.current) {
       g.current.position.x = narrow ? 0 : 2.6
-      g.current.position.y = narrow ? 1.1 : 0
+      g.current.position.y = narrow ? 1.5 : 0
       g.current.rotation.y = -0.35 + ss(0.0, 0.5, v) * 0.35 + ss(0.8, 1.0, v) * 0.45 + Math.sin(t * 0.2) * 0.03
       g.current.rotation.x = -0.12 * ss(0.8, 1.0, v) + Math.sin(t * 0.16) * 0.02
-      const k = narrow ? 0.62 : 1
+      const k = narrow ? 0.44 : 1
       g.current.scale.setScalar(k * (0.92 + 0.08 * ss(0.3, 0.6, v)))
     }
   })
