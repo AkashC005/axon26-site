@@ -52,7 +52,6 @@ export function Foot() {
         <ul className="cf-links">
           <li><Ext href={LINKS.site} className="cf-a">axonpsg.org</Ext></li>
           <li><Ext href={LINKS.whatsapp} className="cf-a">WhatsApp group</Ext></li>
-          <li><a className="cf-a" href="#/classic">Full information site</a></li>
         </ul>
         <p className="cf-credit">Brochure design: {CREDITS.design.join(', ')} · Logo: {CREDITS.logo.join(', ')} · Editorial: {CREDITS.editorial[0].replace(' (co-ordinator)', '')} and team. 3D props from Poly Haven (CC0); anatomy, architecture and medallion modelled for this site.</p>
       </div>
