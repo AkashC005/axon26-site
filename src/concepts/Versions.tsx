@@ -5,6 +5,7 @@ import './concepts.css'
 // Development-only comparison page. It exists on the concepts branch, is not linked from any
 // page, and is not part of the public site (main stays Version 1).
 const V = [
+  { v: 'New', to: '/cortex', name: 'Cortex — full site', shot: 'cortex', idea: 'The full AXON ’26 site built on prototype A: the cortex descent as hero, the programme set as the six cortical layers, logistics in the white matter.', look: 'Dusk tissue, teal neurons, bronze, Bodoni Moda' },
   { v: 'X·A', to: '/xa', name: 'Cortex (prototype)', shot: 'xa', idea: 'Experimental hero: the camera descends over a cortex-like landscape, past bronze letters, into a forest of neurons.', look: 'Dusk tissue, bronze, Bodoni Moda' },
   { v: 'X·B', to: '/xb', name: 'Paper City (prototype)', shot: 'xb', idea: 'Experimental hero: the institute on the brochure cover rises off the page; day turns to night and the camera enters a lit window.', look: 'Desk, paper, miniature, tilt-shift' },
   { v: 'X·C', to: '/xc', name: 'Foundry (prototype)', shot: 'xc', idea: 'Experimental hero: liquid chrome melts into bronze fragments that cast the AXON emblem, then burst into the programme.', look: 'Chrome, bronze, giant Bodoni type' },

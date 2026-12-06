@@ -23,6 +23,7 @@ const CC = lazy(() => import('./cinematic/ConceptC'))
 const Studio = lazy(() => import('./cinematic/Studio'))
 // Experimental hero prototypes (cinematic branch). Dev previews only; /xs renders their stills.
 const XPA = lazy(() => import('./xp/ProtoA'))
+const SiteCortex = lazy(() => import('./xp/SiteCortex'))
 const XPB = lazy(() => import('./xp/ProtoB'))
 const XPC = lazy(() => import('./xp/ProtoC'))
 const XStudio = lazy(() => import('./xp/XStudio'))
@@ -47,6 +48,7 @@ export default function App() {
           <Route path="/cc" element={C(<CC />)} />
           <Route path="/studio/:key" element={C(<Studio />)} />
           <Route path="/xa" element={C(<XPA />)} />
+          <Route path="/cortex" element={C(<SiteCortex />)} />
           <Route path="/xb" element={C(<XPB />)} />
           <Route path="/xc" element={C(<XPC />)} />
           <Route path="/xs/:id/:p/:size" element={C(<XStudio />)} />
