@@ -16,6 +16,11 @@ const V5 = lazy(() => import('./concepts/brochure'))
 const V6 = lazy(() => import('./concepts/machine'))
 const V7 = lazy(() => import('./concepts/matter'))
 const Versions = lazy(() => import('./concepts/Versions'))
+// Cinematic concepts (cinematic branch). Dev previews only; /studio renders their stills.
+const CA = lazy(() => import('./cinematic/ConceptA'))
+const CB = lazy(() => import('./cinematic/ConceptB'))
+const CC = lazy(() => import('./cinematic/ConceptC'))
+const Studio = lazy(() => import('./cinematic/Studio'))
 const C = (el: React.ReactNode) => <Suspense fallback={<div className="concept-loading" role="status">Loading…</div>}>{el}</Suspense>
 
 export default function App() {
@@ -32,6 +37,10 @@ export default function App() {
           <Route path="/v6" element={C(<V6 />)} />
           <Route path="/v7" element={C(<V7 />)} />
           <Route path="/versions" element={C(<Versions />)} />
+          <Route path="/ca" element={C(<CA />)} />
+          <Route path="/cb" element={C(<CB />)} />
+          <Route path="/cc" element={C(<CC />)} />
+          <Route path="/studio/:key" element={C(<Studio />)} />
           <Route path="/concourse" element={<Concourse />} />
           <Route path="/about" element={<About />} />
           <Route path="/psgimsr" element={<PSG />} />

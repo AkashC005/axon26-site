@@ -5,6 +5,9 @@ import './concepts.css'
 // Development-only comparison page. It exists on the concepts branch, is not linked from any
 // page, and is not part of the public site (main stays Version 1).
 const V = [
+  { v: 'A', to: '/ca', name: 'Bronze & Anatomy', shot: 'ca', idea: 'Cinematic, scroll-only site: a bronze brain and the medallion under raking light, with every section in plain HTML.', look: 'Midnight, bronze, champagne, Bodoni Moda' },
+  { v: 'B', to: '/cb', name: 'The White Exhibition', shot: 'cb', idea: 'A daylit gallery of porcelain anatomy; each section is hung like a room with a wall label.', look: 'Ivory plaster, moving sunlight, Instrument Serif' },
+  { v: 'C', to: '/cc', name: 'The Living Brochure', shot: 'cc', idea: 'The brochure’s own art as a lit paper diorama; each section wears its chapter colour.', look: 'Brochure colours, paper prints, Gloock' },
   { v: 1, to: '/', name: 'Campus (current site)', shot: 'classic', idea: 'The live AXON ’26 site: a walkable 3D campus with the full information pages.', look: 'Warm laterite campus, day to dusk' },
   { v: 2, to: '/v2', name: 'The Neural Universe', shot: 'neural', idea: 'A documentary journey through scales of the body, from brain to molecule.', look: 'Dark, bioluminescent, IBM Plex' },
   { v: 3, to: '/v3', name: 'The Museum of Tomorrow', shot: 'museum', idea: 'A monumental gallery; each category is an installation in its own room.', look: 'Travertine, bronze, Cormorant' },
@@ -21,14 +24,14 @@ export default function Versions() {
       <header className="vs-h">
         <p className="vs-tag">Development preview · not public</p>
         <h1>AXON ’26 design versions</h1>
-        <p>Seven directions side by side. Version 1 is the live site. Each concept has a 3D hero, its signature interaction, a scroll journey through all eight sections, and a working category view (tap any object or any “events” button).</p>
+        <p>A, B and C are the cinematic, scroll-only concepts: a real-time 3D hero, then every section as a normal page. Versions 2 to 7 are the earlier interactive directions. Version 1 is the live site.</p>
       </header>
       <ol className="vs-grid">
         {V.map((x) => (
           <li key={x.v}>
             <Link to={x.to} className="vs-card">
               <img src={`assets/concepts/shot-${x.shot}.jpg`} alt={`${x.name} homepage`} loading="lazy" width={1280} height={760} />
-              <span className="vs-n">V{x.v}</span>
+              <span className="vs-n">{typeof x.v === 'number' ? `V${x.v}` : x.v}</span>
               <h2>{x.name}</h2>
               <p>{x.idea}</p>
               <p className="vs-look">{x.look}</p>
