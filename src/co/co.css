@@ -41,3 +41,32 @@
 .co-sher.co-sec--seq { display: block; min-height: 0; }
 .co-sher.co-sec--seq::before { display: none; }
 .co-sher.co-sec--seq .co-sher-in { padding-top: 40px; }
+
+/* split-letter headings */
+.co .co-w { display: inline-block; overflow: clip; overflow-clip-margin: .14em; perspective: 700px; vertical-align: top; }
+.co .co-ch { display: inline-block; backface-visibility: hidden; }
+
+/* portrait reveals: a wipe, a settle and one sweep of light */
+.co-reveal { position: relative; overflow: hidden; }
+.co-reveal::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 238, 214, .28) 50%, transparent 62%); transform: translateX(-130%); }
+.co-reveal.is-lit::after { transform: translateX(130%); transition: transform 1.5s cubic-bezier(.2, .7, .2, 1); }
+.co-reveal img { transform-origin: 50% 40%; }
+
+/* schedule: the desk calendar sits above the timetable and turns with it */
+.co-sched { position: relative; }
+.co-sched-cal { position: absolute; right: 0; top: -330px; width: min(34vw, 400px); height: 300px; }
+.co-sched-cal .co-pane { position: absolute; inset: 0; }
+.co .cx-day { transition: opacity .6s ease; }
+.co .co-sched .cx-day h3 span { transition: color .6s ease; }
+.co .co-sched .cx-day.is-today h3 span { color: var(--accent, #93401f); }
+@media (max-width: 860px) { .co-sched-cal { position: relative; top: 0; width: 100%; height: 40vh; margin-bottom: 8px; } }
+
+/* hospitality, registration, coda */
+.co-hosp-pane { position: relative; height: min(78vh, 760px); margin-top: 24px; }
+.co-reg-pass { position: relative; height: min(70vh, 640px); grid-column: 1 / -1; }
+.co-coda { position: relative; min-height: 100vh; display: grid; align-items: center; }
+.co-coda-art { position: absolute; inset: 0; }
+.co-coda-in { position: relative; z-index: 45; pointer-events: none; }
+.co-coda-in .co-h2s { max-width: 13ch; }
+.co-pane .co-view { position: absolute; inset: 0; }
+@media (max-width: 860px) { .co-coda-in { align-self: end; padding-bottom: 12vh; } }

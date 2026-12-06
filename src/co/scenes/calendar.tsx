@@ -41,7 +41,10 @@ export function Calendar({ prog }: { prog: Prog }) {
   useFrame((s, dt) => {
     const t = clock(s)
     shown.current = THREE.MathUtils.damp(shown.current, prog.current, 4, Math.min(dt, 0.05))
-    pages.current.forEach((g, i) => { if (g) { const k = io3(seg(i + 0.25, i + 0.85, shown.current)); g.rotation.x = -k * Math.PI * 0.94; g.position.z = 0.004 * (2 - i) } })
+    const ks = [0, 1, 2].map((i) => (i < 2 ? io3(seg(i + 0.72, i + 1.02, shown.current)) : 0))
+    const top = ks.findIndex((k) => k < 0.97)
+    // only the page on top and the one it uncovers are drawn, so raised numbers never show through
+    pages.current.forEach((g, i) => { if (g) { g.rotation.x = -ks[i] * Math.PI * 0.94; g.position.z = 0.004 * (2 - i); g.visible = i === top || (i === top + 1 && ks[top] > 0.01) } })
     if (root.current) { root.current.rotation.y = -0.38 + Math.sin(t * 0.25) * 0.04; root.current.rotation.x = 0.08 + Math.sin(t * 0.2) * 0.015 }
   })
 

@@ -15,7 +15,7 @@ import '../cinematic/cinematic.css'
 import './xp.css'
 import './cortex.css'
 import '../co/co.css'
-import { World, Seq, still } from '../co/World'
+import { World, Seq, Pane, Tracked, still, useLive } from '../co/World'
 import { useBackdrop } from '../co/backdrop'
 import { Emblem } from '../co/scenes/emblem'
 import { Anatomy } from '../co/scenes/anatomy'
@@ -26,6 +26,12 @@ import { Research } from '../co/scenes/research'
 import { Auditorium } from '../co/scenes/auditorium'
 import { Oratory } from '../co/scenes/globe'
 import { Meraki } from '../co/scenes/meraki'
+import { Calendar } from '../co/scenes/calendar'
+import { Skyline } from '../co/scenes/skyline'
+import { Pass } from '../co/scenes/pass'
+import { Coda } from '../co/scenes/coda'
+import { useCoMotion } from '../co/motion'
+import { subscribe, clamp01 } from '../co/ticker'
 
 const FONTS = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Hanken+Grotesk:wght@400;500;600&family=Fragment+Mono&display=swap'
 const n2 = (i: number) => String(i + 1).padStart(2, '0')
@@ -69,12 +75,39 @@ function useAxonLine(ref: React.RefObject<HTMLElement>) {
   }, [ref])
 }
 
+function ScheduleStage() {
+  const box = useRef<HTMLDivElement>(null)
+  const day = useRef(0)
+  useEffect(() => subscribe(() => {
+    const el = box.current; if (!el) return
+    // the calendar turns its pages as the timetable passes; the matching day is marked
+    const r = el.getBoundingClientRect(), v = clamp01((innerHeight * 0.75 - r.top) / Math.max(1, r.height)) * 2.6
+    day.current = Math.min(2, v)
+    const on = Math.min(2, Math.round(day.current - 0.35))
+    el.querySelectorAll('.cx-day').forEach((d, i) => d.classList.toggle('is-today', i === on))
+  }), [])
+  return (
+    <div className="co-sched" ref={box}>
+      <div className="co-sched-cal"><Tracked scene={(p) => <Calendar prog={p} />} prog={day} stills={[still('calendar', 0, false)]} /></div>
+      <Schedule />
+    </div>
+  )
+}
+
+function HospArt() {
+  const live = useLive()
+  return live
+    ? <Pane className="co-hosp-pane" scene={(p) => <Skyline prog={p} />} />
+    : <img className="co-hosp-art" src="assets/covers/hospitality.jpg" alt="Hospitality page from the AXON ’26 brochure" loading="lazy" />
+}
+
 export default function SiteCortex() {
   usePage('co', 'AXON ’26 · Redefining Care')
   useFonts(FONTS)
   const main = useRef<HTMLElement>(null), bg = useRef<HTMLDivElement>(null)
   useAxonLine(main)
   useBackdrop(main, bg)
+  useCoMotion(main)
   const d = PROTOS.a
   return (
     <div className="cine co xa">
@@ -300,7 +333,7 @@ export default function SiteCortex() {
             <div className="wrap">
               <p className="co-label co-wm">White matter · Schedule</p>
               <h2 id="co-sc-h" className="co-h2s">Three days, <em>hour by hour.</em></h2>
-              <Schedule />
+              <ScheduleStage />
             </div>
           </section>
 
@@ -319,7 +352,7 @@ export default function SiteCortex() {
               <div>
                 <p className="co-label co-wm">White matter · Hospitality</p>
                 <h2 id="co-h-h" className="co-h2s">Stay, eat, <em>arrive.</em></h2>
-                <img className="co-hosp-art" src="assets/covers/hospitality.jpg" alt="Hospitality page from the AXON ’26 brochure" loading="lazy" />
+                <HospArt />
               </div>
               <HospitalityInfo />
             </div>
@@ -332,6 +365,7 @@ export default function SiteCortex() {
                 <h2 id="co-r-h" className="co-h2s">Registration <em>and contacts.</em></h2>
                 <RegistrationInfo />
               </div>
+              <Pane className="co-reg-pass" scene={(p) => <Pass prog={p} />} stills={[still('pass', 0.7, false)]} />
               <div>
                 <h3 className="co-sub">Contacts</h3>
                 <ContactList />
@@ -339,6 +373,13 @@ export default function SiteCortex() {
             </div>
           </section>
         </div>
+        <section className="co-sec co-coda" data-tone="deep" aria-labelledby="co-coda-h">
+          <Pane className="co-coda-art" scene={(p) => <Coda prog={p} />} stills={[still('coda', 0.9, false)]} />
+          <div className="wrap co-coda-in">
+            <p className="co-label">AXON ’26 · 21 to 23 May 2026</p>
+            <h2 id="co-coda-h" className="co-h2s">Redefining Care. <em>Medicine in the Age of Innovation.</em></h2>
+          </div>
+        </section>
       </main>
       <Foot />
     </div>
