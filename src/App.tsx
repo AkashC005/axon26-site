@@ -1,5 +1,5 @@
-import SiteCortex from './xp/SiteCortex'
+import Site from './axon/Site'
 
 export default function App() {
-  return <SiteCortex />
+  return <Site />
 }
